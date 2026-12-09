@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { BadgeCheck, CircleCheck, Files, Landmark, Send } from 'lucide-react'
+import { BadgeCheck, Check, Files, Landmark, ScanSearch } from 'lucide-react'
 import heroOrnament from '@/assets/hero-sidemang-ornament.svg'
 import mockupPc from '@/assets/mockup-sidemang-pc.webp'
 import logoPemkot from '@/assets/logo-pemkot-palembang.png'
@@ -19,7 +19,7 @@ const SUPPORTERS = [
 const delay = (ms: number) => ({ '--delay': `${ms}ms` }) as CSSProperties
 
 const overlayCard =
-  'animate-rise absolute rounded-[14px] border border-white/90 bg-white/95 p-2 text-left shadow-[0_2px_5px_rgb(31_55_98/0.06),0_12px_32px_-12px_rgb(31_55_98/0.3)] backdrop-blur-sm sm:rounded-[20px] sm:p-3.5'
+  'animate-rise absolute rounded-[14px] border border-white/90 bg-white/95 p-2.5 text-left shadow-[0_2px_5px_rgb(31_55_98/0.06),0_12px_32px_-12px_rgb(31_55_98/0.3)] backdrop-blur-sm sm:rounded-[20px] sm:p-3.5'
 
 const overlayIcon = 'grid size-7 shrink-0 place-items-center rounded-lg sm:size-9 sm:rounded-xl'
 
@@ -27,63 +27,69 @@ function HeroOverlays() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 z-40 select-none">
       <div
-        className="animate-rise absolute -top-3 right-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/90 bg-white/95 py-1 pr-2.5 pl-1.5 text-[10px] font-medium text-ink-2 shadow-[0_6px_20px_-9px_rgb(31_55_98/0.35)] sm:-top-4 sm:right-[4%] sm:gap-2 sm:pr-3.5 sm:text-xs"
+        className={cx(
+          overlayCard,
+          '-right-[8%] top-[29%] w-[128px] sm:-right-[10%] sm:top-[22%] sm:w-[152px] md:-right-[12%] md:top-[27%] lg:-right-[16%] lg:top-[31%]',
+        )}
         style={delay(360)}
       >
-        <span className="grid size-5 place-items-center rounded-full bg-lime/65 text-ink sm:size-6">
-          <Files className="size-3 sm:size-3.5" />
-        </span>
-        <span>
-          <strong className="font-semibold text-ink">{SURAT_KELURAHAN.length}</strong> surat kelurahan
-        </span>
-        <span className="size-1 rounded-full bg-brand-200" />
-        <span>
-          <strong className="font-semibold text-ink">{SURAT_KECAMATAN.length}</strong> surat kecamatan
-        </span>
+        <p className="flex items-center gap-1.5 text-[10px] font-semibold text-ink sm:text-xs">
+          <Files className="size-3 text-brand sm:size-3.5" />
+          Jenis surat
+        </p>
+        <dl className="mt-1.5 grid grid-cols-2 divide-x divide-line text-center sm:mt-2">
+          <div className="flex flex-col items-center gap-0.5">
+            <dt className="text-[9px] leading-tight font-medium text-muted sm:text-[10px]">Kelurahan</dt>
+            <dd className="order-first text-lg leading-none font-semibold text-brand-deep tabular-nums sm:text-2xl">
+              {SURAT_KELURAHAN.length}
+            </dd>
+          </div>
+          <div className="flex flex-col items-center gap-0.5">
+            <dt className="text-[9px] leading-tight font-medium text-muted sm:text-[10px]">Kecamatan</dt>
+            <dd className="order-first text-lg leading-none font-semibold text-success tabular-nums sm:text-2xl">
+              {SURAT_KECAMATAN.length}
+            </dd>
+          </div>
+        </dl>
       </div>
 
       <div
         className={cx(
           overlayCard,
-          '-left-[5%] top-[17%] flex items-center gap-1.5 sm:-left-[8%] sm:top-[23%] sm:gap-2.5 lg:-left-[10%]',
+          '-left-[8%] top-[22%] w-[167px] sm:-left-[11%] sm:top-[26%] sm:w-[232px] md:-left-[13%] lg:-left-[14%] lg:top-[27%]',
         )}
         style={delay(460)}
       >
-        <span className={cx(overlayIcon, 'bg-success-50 text-success')}>
-          <CircleCheck className="size-4 sm:size-[18px]" />
-        </span>
-        <span>
-          <span className="block text-[11px] leading-tight font-semibold text-ink sm:text-[13px]">
-            Berkas selesai
-          </span>
-          <span className="mt-0.5 block text-[10px] leading-tight text-muted sm:text-xs">
-            Surat <span className="hidden sm:inline">Keterangan </span>Domisili
-          </span>
-        </span>
-      </div>
-
-      <div
-        className={cx(
-          overlayCard,
-          '-right-[5%] top-[24%] w-[138px] sm:-right-[8%] sm:top-[31%] sm:w-[232px] md:top-[35%] lg:-right-[11%] lg:top-[36%]',
-        )}
-        style={delay(560)}
-      >
-        <div className="flex items-center gap-1.5 sm:gap-2.5">
+        <div className="flex items-center gap-2 sm:gap-2.5">
           <span className={cx(overlayIcon, 'bg-brand-50 text-brand')}>
-            <Send className="size-3.5 sm:size-4" />
+            <ScanSearch className="size-4 sm:size-[18px]" />
           </span>
-          <div className="min-w-0 flex-1">
-            <p className="text-[11px] leading-tight font-semibold text-ink sm:text-[13px]">Verifikasi berkas</p>
-            <p className="mt-0.5 hidden text-[11px] leading-tight text-muted sm:block">Diproses operator kelurahan</p>
+          <div>
+            <p className="text-[11px] leading-tight font-semibold text-ink sm:text-[13px]">Pantau berkas</p>
+            <p className="mt-0.5 text-[10px] leading-tight text-muted sm:text-xs">Cek status kapan saja</p>
           </div>
         </div>
-        <div className="mt-1 flex items-center gap-2 sm:mt-2.5">
-          <span className="h-1 flex-1 overflow-hidden rounded-full bg-brand-100 sm:h-1.5">
-            <span className="block h-full w-4/5 rounded-full bg-linear-to-r from-brand to-violet" />
-          </span>
-          <span className="text-[10px] leading-none font-semibold text-brand tabular-nums sm:text-xs">80%</span>
-        </div>
+
+        <ol className="relative isolate mt-2 grid grid-cols-3 text-[9px] leading-tight font-medium sm:mt-3 sm:text-[10px]">
+          <li className="relative flex flex-col items-center gap-1 text-ink-2">
+            <span className="absolute top-2 left-1/2 -z-10 h-px w-full bg-brand-200" />
+            <span className="grid size-4 place-items-center rounded-full bg-brand text-white">
+              <Check className="size-2.5" strokeWidth={2.5} />
+            </span>
+            Diajukan
+          </li>
+          <li className="relative flex flex-col items-center gap-1 font-semibold text-brand-deep">
+            <span className="absolute top-2 left-1/2 -z-10 h-px w-full bg-line" />
+            <span className="grid size-4 place-items-center rounded-full border border-brand-200 bg-brand-50">
+              <span className="size-1.5 rounded-full bg-brand" />
+            </span>
+            Diproses
+          </li>
+          <li className="flex flex-col items-center gap-1 text-muted">
+            <span className="size-4 rounded-full border border-line bg-surface" />
+            Selesai
+          </li>
+        </ol>
       </div>
     </div>
   )
@@ -99,7 +105,7 @@ export function Hero() {
         <div className="bg-dots absolute inset-0 [mask-image:radial-gradient(ellipse_70%_55%_at_50%_0%,#000_20%,transparent_75%)]" />
       </div>
 
-      <div className="pt-24 sm:pt-28 lg:pt-32">
+      <div className="pt-20 sm:pt-24 lg:pt-28">
         <div className="relative mx-auto w-[300px] max-w-[80vw] sm:w-[450px] md:w-[576px] lg:w-[720px]">
           <div
             aria-hidden
@@ -124,7 +130,7 @@ export function Hero() {
             height={784}
             fetchPriority="high"
             draggable={false}
-            className="animate-rise relative z-30 h-auto w-full select-none [mask-image:linear-gradient(to_bottom,#000_34%,transparent_68%)]"
+            className="animate-rise relative z-30 h-auto w-full select-none [mask-image:linear-gradient(to_bottom,#000_34%,transparent_63%)]"
             style={delay(120)}
           />
 
@@ -132,9 +138,9 @@ export function Hero() {
         </div>
 
         {/* Copy overlaps the faded lower part of the monitor, as in Pluang's product heroes. */}
-        <div className={cx(CONTAINER, 'relative z-40 -mt-[88px] text-center sm:-mt-[140px] md:-mt-[188px] lg:-mt-[244px]')}>
+        <div className={cx(CONTAINER, 'relative z-40 -mt-[clamp(48px,calc(30vw-48px),64px)] text-center sm:-mt-[130px] md:-mt-[190px] lg:-mt-[264px]')}>
           <p
-            className="animate-rise inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-full bg-white/80 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted shadow-[inset_0_0_0_1px_var(--color-line)] backdrop-blur"
+            className="animate-rise mx-auto flex w-fit flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-full bg-white/80 px-4 py-1 text-[10px] font-medium uppercase tracking-[0.1em] sm:text-[11px] sm:tracking-[0.14em] text-muted shadow-[inset_0_0_0_1px_var(--color-line)] backdrop-blur"
             style={delay(200)}
           >
             <span className="inline-flex items-center gap-1.5">
@@ -151,7 +157,7 @@ export function Hero() {
 
           <h1
             id="hero-title"
-            className="animate-rise mx-auto mt-6 font-display text-[30px] font-normal leading-[1.18] tracking-[-0.02em] text-ink text-balance sm:text-[46px] md:text-[52px] lg:text-[58px]"
+            className="animate-rise mx-auto mt-3 font-display text-[26px] font-normal leading-[1.14] tracking-[-0.02em] text-ink text-balance min-[375px]:text-[30px] sm:text-[42px] lg:text-[56px]"
             style={delay(260)}
           >
             Urusan Administrasi Pemerintahan{' '}
@@ -159,20 +165,20 @@ export function Hero() {
           </h1>
 
           <p
-            className="animate-rise mx-auto mt-6 max-w-[580px] text-[17px] leading-relaxed text-muted text-balance sm:text-lg"
+            className="animate-rise mx-auto mt-3 max-w-[580px] text-[15px] leading-relaxed text-muted text-balance sm:mt-4 sm:text-lg"
             style={delay(320)}
           >
             Buat surat keterangan online di Kelurahan dan Kecamatan.
           </p>
 
           <div
-            className="animate-rise mx-auto mt-9 flex max-w-sm flex-col items-stretch justify-center gap-3 sm:max-w-none sm:flex-row sm:items-center"
+            className="animate-rise mx-auto mt-5 flex max-w-sm flex-col items-stretch justify-center gap-2 sm:mt-7 sm:max-w-none sm:flex-row sm:items-center sm:gap-3"
             style={delay(380)}
           >
-            <ButtonLink href={LINKS.register} size="lg" withArrow>
+            <ButtonLink href={LINKS.register} size="lg" withArrow className="max-sm:h-11 max-sm:text-sm">
               Buat Akun Sekarang
             </ButtonLink>
-            <ButtonLink href="#layanan" variant="secondary" size="lg">
+            <ButtonLink href="#layanan" variant="secondary" size="lg" className="max-sm:h-11 max-sm:text-sm">
               Lihat Surat Keterangan
             </ButtonLink>
           </div>
