@@ -1,37 +1,30 @@
-# figma-make-app
+# Sidemang landing page
 
-React + Vite + Tailwind CSS project running inside Figma Make.
+Use Node.js 22 and the pnpm version pinned in `package.json`. Run `pnpm dev` for local development, `pnpm typecheck` for TypeScript validation, and `pnpm build` for the deployable static export in `out/`.
 
-## Development Server
+- `src/app/layout.tsx` provides document metadata and loads global CSS.
+- `src/app/page.tsx` composes the landing page at `/`.
+- `src/components/` holds landing page sections and shared presentation components. Keep browser APIs and event handlers in Client Components.
+- `src/lib/content.ts` holds service catalogue data, step content, contact information, and external destinations.
+- `src/app/globals.css` defines Tailwind CSS v4 theme tokens, global styles, and animations. Use Tailwind utilities in components and put global element defaults inside `@layer base`.
+- `src/assets/` contains the original design assets. `public/` contains assets served at fixed paths, including the favicon and robots file.
 
-A Vite development server is **already running** on `$PORT` (default 8443). You don't need to start it manually.
+See [MIGRATION.md](MIGRATION.md) for the migration and deployment details.
 
-- Preview URL: The user can access the running app through the preview panel
-- Hot reload: Changes to source files are reflected immediately
+<!-- BEGIN:nextjs-agent-rules -->
 
-## Project Structure
+## This is NOT the Next.js you know
 
-This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-- `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Primary application component and the usual starting point for UI work
-- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
-- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
-- `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
-- `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`
-- `.mise.toml` - Toolchain versions for Node.js and pnpm
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
-## Dependencies
+<!-- END:nextjs-agent-rules -->
 
-- Runtime: React 19 and React DOM 19
-- Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
-- Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
-- Formatting: oxfmt
+<!-- BEGIN:nextjs-agent-upgrade -->
 
-## Styling
+## Next.js upgrade reminders
 
-This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin configured in `vite.config.ts`. `src/index.css` imports Tailwind with `@import 'tailwindcss';`. Use Tailwind utility classes directly in JSX and put global CSS or Tailwind v4 theme customization in `src/index.css`. This scaffold does not need a Tailwind config file or PostCSS config.
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
-`src/main.tsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
-
-Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascade layer overrides every layer regardless of specificity. Put global element styles, such as resets and defaults for `body`, headings, `button`, or `input`, inside `@layer base { ... }` so utility classes on those elements still apply. Tailwind's Preflight already applies `box-sizing: border-box`, removes default margins, and sets `font: inherit` on form controls, so do not repeat those rules.
+<!-- END:nextjs-agent-upgrade -->

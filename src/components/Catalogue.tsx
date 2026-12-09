@@ -1,8 +1,11 @@
+'use client'
+
 import { useId, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, FileSearch, Search, X } from 'lucide-react'
 import iconDocument from '@/assets/icon-document.png'
 import { LINKS, SITE_URL, SURAT_KECAMATAN, SURAT_KELURAHAN, type Surat } from '@/lib/content'
-import { CONTAINER, Reveal, SectionHeading, cx } from './ui'
+import { CONTAINER, SectionHeading, cx } from './ui'
+import { Reveal } from './Reveal'
 
 type Office = 'kelurahan' | 'kecamatan'
 
@@ -263,7 +266,7 @@ function SuratCard({ surat }: { surat: Surat }) {
       className="group flex h-full items-center gap-4 px-5 py-5 transition-colors duration-200 hover:bg-brand-50/70 focus-visible:-outline-offset-2 sm:min-h-[188px] sm:flex-col sm:items-stretch sm:justify-between sm:gap-8 sm:p-7"
     >
       <span className="flex min-w-0 flex-1 items-center gap-4 sm:flex-none sm:flex-col sm:items-start">
-        <img src={iconDocument} alt="" width={44} height={47} loading="lazy" className="size-11 shrink-0 object-contain" />
+        <img src={iconDocument.src} alt="" width={44} height={47} loading="lazy" className="size-11 shrink-0 object-contain" />
         <span className="min-w-0">
           <span className="block text-[15px] font-medium leading-snug text-ink sm:text-base">{surat.name}</span>
           {surat.note && (

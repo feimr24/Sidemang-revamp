@@ -1,6 +1,7 @@
 import { BadgeCheck, FileSearch, Landmark, ShieldCheck, Wallet } from 'lucide-react'
 import markWhite from '@/assets/logo-sidemang-mark-white.png'
-import { CONTAINER, Reveal, SectionHeading, ButtonLink } from './ui'
+import { CONTAINER, SectionHeading, ButtonLink } from './ui'
+import { Reveal } from './Reveal'
 
 const VALUES = [
   {
@@ -69,7 +70,7 @@ function BrandSeal() {
       <div className="absolute bottom-[4%] left-1/2 aspect-[2/1] w-[84%] -translate-x-1/2 rounded-t-full bg-[linear-gradient(180deg,var(--color-lime)_55%,rgb(233_255_63/0))]" />
 
       <div className="absolute left-1/2 top-[12%] grid aspect-square w-[46%] -translate-x-1/2 -rotate-6 place-items-center rounded-[30%] bg-[linear-gradient(150deg,#4c86f6_0%,var(--color-brand)_42%,var(--color-violet)_100%)] shadow-[inset_0_2px_0_rgb(255_255_255/0.35),inset_0_-14px_28px_rgb(10_20_60/0.22),0_34px_60px_-24px_rgb(37_107_242/0.7)]">
-        <img src={markWhite} alt="" width={173} height={254} className="w-[30%]" />
+        <img src={markWhite.src} alt="" width={173} height={254} className="w-[30%]" />
       </div>
 
       <span className="absolute left-0 top-[36%] inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[13px] font-medium text-ink shadow-[0_0_0_1px_rgb(23_25_29/0.06),0_16px_36px_-18px_rgb(23_25_29/0.35)]">

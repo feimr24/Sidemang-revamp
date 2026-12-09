@@ -4,8 +4,8 @@ import { LINKS } from '@/lib/content'
 import { cx } from './ui'
 
 const STORES = [
-  { href: LINKS.playStore, src: badgeGooglePlay, label: 'Unduh SIDEMANG di Google Play' },
-  { href: LINKS.appStore, src: badgeAppStore, label: 'Unduh SIDEMANG di App Store' },
+  { href: LINKS.playStore, src: badgeGooglePlay.src, label: 'Unduh SIDEMANG di Google Play' },
+  { href: LINKS.appStore, src: badgeAppStore.src, label: 'Unduh SIDEMANG di App Store' },
 ]
 
 export function StoreBadges({ className, size = 'md' }: { className?: string; size?: 'sm' | 'md' }) {

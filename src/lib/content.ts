@@ -74,31 +74,31 @@ export const STEPS: Step[] = [
   {
     title: 'Buat akun SIDEMANG',
     description: 'Daftar dengan nama lengkap sesuai KTP, lalu aktifkan akun melalui email aktivasi.',
-    image: stepBuatAkun,
+    image: stepBuatAkun.src,
     alt: 'Formulir pendaftaran akun SIDEMANG di aplikasi mobile',
   },
   {
     title: 'Cari berkas yang ingin dibuat',
     description: 'Pilih Berkas Kelurahan atau Berkas Kecamatan, lalu temukan surat yang Anda butuhkan.',
-    image: stepCariBerkas,
+    image: stepCariBerkas.src,
     alt: 'Halaman Buat Berkas di Kecamatan atau Kelurahan',
   },
   {
     title: 'Buat berkas gratis',
     description: 'Isi formulir dan unggah berkas persyaratan, seperti surat pengantar RT, dari aplikasi.',
-    image: stepBuatBerkas,
+    image: stepBuatBerkas.src,
     alt: 'Formulir Surat Keterangan Domisili dengan unggah berkas persyaratan',
   },
   {
     title: 'Berkas diproses',
     description: 'Pengajuan diteruskan ke operator kelurahan atau kecamatan. Pantau progresnya kapan saja.',
-    image: stepDiproses,
+    image: stepDiproses.src,
     alt: 'Notifikasi surat berhasil terkirim dan progres berkas',
   },
   {
     title: 'Berkas selesai',
     description: 'Setelah surat disetujui, ambil surat Anda di kantor kelurahan atau kecamatan tujuan.',
-    image: stepSelesai,
+    image: stepSelesai.src,
     alt: 'Detail berkas Surat Keterangan Domisili dengan status selesai 100%',
   },
 ]

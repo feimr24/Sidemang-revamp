@@ -1,7 +1,10 @@
+'use client'
+
 import { useEffect, useState } from 'react'
 import { LINKS, STEPS } from '@/lib/content'
 import { useInView } from '@/lib/useInView'
-import { ButtonLink, CONTAINER, Reveal, SectionHeading, cx } from './ui'
+import { ButtonLink, CONTAINER, SectionHeading, cx } from './ui'
+import { Reveal } from './Reveal'
 
 export function Steps() {
   const [active, setActive] = useState(0)
@@ -30,7 +33,7 @@ export function Steps() {
           <div
             ref={stageRef}
             data-paused={paused}
-            className="steps-stage grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16"
+            className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16"
           >
             {/* No frame: the renders sit directly on the section. The lime half-disc baked into each
                 render is completed upward by a fading orb, and the cropped bottom edge fades out. */}
@@ -92,11 +95,19 @@ export function Steps() {
                           </span>
                           <span className="mt-1 block text-[15px] leading-relaxed text-muted">{step.description}</span>
                         </span>
-                        {isActive && (
-                          <span aria-hidden className="absolute inset-x-6 bottom-0 h-0.5 overflow-hidden rounded-full bg-brand-100">
-                            <span className="step-progress block size-full bg-brand" onAnimationEnd={advance} />
-                          </span>
-                        )}
+                        {/* Keep the bars mounted so selecting a step preserves the current cycle. */}
+                        <span
+                          aria-hidden
+                          className={cx(
+                            'absolute inset-x-6 bottom-0 h-0.5 overflow-hidden rounded-full bg-brand-100',
+                            !isActive && 'invisible',
+                          )}
+                        >
+                          <span
+                            className="step-progress block size-full bg-brand"
+                            onAnimationIteration={index === 0 ? advance : undefined}
+                          />
+                        </span>
                       </button>
                     </li>
                   )

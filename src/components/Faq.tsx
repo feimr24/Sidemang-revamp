@@ -1,7 +1,10 @@
+'use client'
+
 import { useId, useState, type ReactNode } from 'react'
 import { Headset, MessageCircle, Plus } from 'lucide-react'
 import { CONTACT, LINKS, SITE_URL, SURAT_KECAMATAN, SURAT_KELURAHAN } from '@/lib/content'
-import { ButtonLink, CONTAINER, Reveal, SectionHeading, cx } from './ui'
+import { ButtonLink, CONTAINER, SectionHeading, cx } from './ui'
+import { Reveal } from './Reveal'
 
 function InlineLink({ href, children }: { href: string; children: ReactNode }) {
   return (

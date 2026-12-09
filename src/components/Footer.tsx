@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import logo from '@/assets/logo-sidemang.png'
 import { CONTACT, LINKS } from '@/lib/content'
+import { CopyrightYear } from './CopyrightYear'
 import { StoreBadges } from './StoreBadges'
 import { CONTAINER, cx } from './ui'
 
@@ -16,15 +17,13 @@ function FooterGroup({ title, children, className }: { title: string; children: 
 }
 
 export function Footer() {
-  const year = new Date().getFullYear()
-
   return (
     <footer className="border-t border-line bg-surface">
       <div className={cx(CONTAINER, 'py-16 sm:py-20')}>
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,1fr)_auto] lg:gap-14">
           <div>
             <a href="#top" className="inline-block rounded-md" aria-label="SIDEMANG, kembali ke atas">
-              <img src={logo} alt="SIDEMANG" width={184} height={40} className="h-10 w-auto" />
+              <img src={logo.src} alt="SIDEMANG" width={184} height={40} className="h-10 w-auto" />
             </a>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
               Sistem Informasi Administrasi Online Masyarakat Palembang. Urusan administrasi pemerintahan Kota Palembang
@@ -73,7 +72,7 @@ export function Footer() {
 
         <div className="mt-14 border-t border-line pt-8">
           <p className="text-sm text-muted">
-            Copyright © {year}. Sistem Informasi Administrasi Online Masyarakat Palembang (SIDEMANG)
+            Copyright © <CopyrightYear buildYear={new Date().getFullYear()} />. Sistem Informasi Administrasi Online Masyarakat Palembang (SIDEMANG)
           </p>
         </div>
       </div>

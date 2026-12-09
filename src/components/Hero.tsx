@@ -1,24 +1,6 @@
 import type { CSSProperties } from 'react'
-import {
-  BadgeCheck,
-  CircleCheck,
-  FileText,
-  Globe,
-  HandHeart,
-  Heart,
-  House,
-  IdCard,
-  KeyRound,
-  Landmark,
-  MapPin,
-  Receipt,
-  ScrollText,
-  Send,
-  Stamp,
-  Stethoscope,
-  Users,
-  type LucideIcon,
-} from 'lucide-react'
+import { BadgeCheck, CircleCheck, Files, Landmark, Send } from 'lucide-react'
+import heroOrnament from '@/assets/hero-sidemang-ornament.svg'
 import mockupPc from '@/assets/mockup-sidemang-pc.webp'
 import logoPemkot from '@/assets/logo-pemkot-palembang.png'
 import logoDiskominfo from '@/assets/logo-diskominfo.png'
@@ -28,129 +10,81 @@ import { LINKS, SURAT_KECAMATAN, SURAT_KELURAHAN } from '@/lib/content'
 import { ButtonLink, CONTAINER, cx } from './ui'
 
 const SUPPORTERS = [
-  { src: logoPemkot, alt: 'Pemerintah Kota Palembang', width: 134 },
-  { src: logoDiskominfo, alt: 'Dinas Komunikasi dan Informatika Kota Palembang', width: 222 },
-  { src: logoBsre, alt: 'Balai Sertifikasi Elektronik', width: 101 },
-  { src: logoDisdukcapil, alt: 'Dinas Kependudukan dan Pencatatan Sipil Kota Palembang', width: 249 },
+  { src: logoPemkot.src, alt: 'Pemerintah Kota Palembang', width: 134 },
+  { src: logoDiskominfo.src, alt: 'Dinas Komunikasi dan Informatika Kota Palembang', width: 222 },
+  { src: logoBsre.src, alt: 'Balai Sertifikasi Elektronik', width: 101 },
+  { src: logoDisdukcapil.src, alt: 'Dinas Kependudukan dan Pencatatan Sipil Kota Palembang', width: 249 },
 ]
-
-type Tone = 'brand' | 'deep' | 'white' | 'lime' | 'violet' | 'teal' | 'mint'
-
-/** Coin faces in the SIDEMANG palette. `edge` paints the coin's thickness. */
-const TONES: Record<Tone, { face: string; edge: string; icon: string }> = {
-  brand: { face: 'linear-gradient(145deg,#6d9cf8 0%,#256bf2 52%,#1a55cf 100%)', edge: '#1646a9', icon: '#ffffff' },
-  deep: { face: 'linear-gradient(145deg,#3a8fd8 0%,#016abf 55%,#01569b 100%)', edge: '#014479', icon: '#ffffff' },
-  white: { face: 'linear-gradient(145deg,#ffffff 0%,#f1f4f9 55%,#dde3ed 100%)', edge: '#bfc8d6', icon: '#256bf2' },
-  lime: { face: 'linear-gradient(145deg,#f6ffae 0%,#e9ff3f 55%,#cfe41f 100%)', edge: '#a9bc12', icon: '#17191d' },
-  violet: { face: 'linear-gradient(145deg,#9a94ff 0%,#6c63ff 55%,#524ae2 100%)', edge: '#3f37b6', icon: '#ffffff' },
-  teal: { face: 'linear-gradient(145deg,#5cb7d6 0%,#1f87ac 55%,#176f8f 100%)', edge: '#115570', icon: '#ffffff' },
-  mint: { face: 'linear-gradient(145deg,#f1fdf3 0%,#cbefd3 55%,#acdcb8 100%)', edge: '#86bf95', icon: '#0f8500' },
-}
-
-/** Each coin stands for a letter type; ordered from the monitor outward on each side. */
-const COINS_LEFT: Array<{ icon: LucideIcon; tone: Tone }> = [
-  { icon: FileText, tone: 'white' },
-  { icon: House, tone: 'brand' },
-  { icon: Stethoscope, tone: 'mint' },
-  { icon: HandHeart, tone: 'lime' },
-  { icon: Heart, tone: 'violet' },
-  { icon: IdCard, tone: 'white' },
-  { icon: Receipt, tone: 'deep' },
-]
-
-const COINS_RIGHT: Array<{ icon: LucideIcon; tone: Tone }> = [
-  { icon: Landmark, tone: 'teal' },
-  { icon: MapPin, tone: 'white' },
-  { icon: Users, tone: 'brand' },
-  { icon: Stamp, tone: 'lime' },
-  { icon: Globe, tone: 'white' },
-  { icon: KeyRound, tone: 'violet' },
-  { icon: ScrollText, tone: 'mint' },
-]
-
-/* The arc is laid out on a fixed 1440×560 canvas centred on the monitor, then scaled per breakpoint. */
-const ARC_WIDTH = 1440
-const ARC_CENTER = ARC_WIDTH / 2
-
-const coins = [
-  ...COINS_LEFT.map((coin, index) => ({ ...coin, side: -1 as const, step: index })),
-  ...COINS_RIGHT.map((coin, index) => ({ ...coin, side: 1 as const, step: index })),
-].map(({ icon, tone, side, step }) => {
-  const t = step / (COINS_LEFT.length - 1)
-  const size = 124 + t * 40
-  return {
-    icon,
-    tone,
-    size,
-    x: ARC_CENTER + side * (318 + t * 430),
-    y: 150 + Math.pow(t, 1.45) * 200,
-    // Coins turn their face toward the monitor; outer coins turn more.
-    rotate: -side * (26 + t * 26),
-    // Inner coins overlap outer ones.
-    z: 20 - step,
-    delay: 420 + step * 60,
-  }
-})
 
 const delay = (ms: number) => ({ '--delay': `${ms}ms` }) as CSSProperties
 
-const chip =
-  'rounded-2xl bg-white/95 text-left shadow-[0_0_0_1px_rgb(23_25_29/0.06),0_20px_44px_-18px_rgb(23_25_29/0.3)] backdrop-blur'
+const overlayCard =
+  'animate-rise absolute rounded-[14px] border border-white/90 bg-white/95 p-2 text-left shadow-[0_2px_5px_rgb(31_55_98/0.06),0_12px_32px_-12px_rgb(31_55_98/0.3)] backdrop-blur-sm sm:rounded-[20px] sm:p-3.5'
 
-function Coin({ icon: Icon, tone, size, rotate }: { icon: LucideIcon; tone: Tone; size: number; rotate: number }) {
-  const colors = TONES[tone]
+const overlayIcon = 'grid size-7 shrink-0 place-items-center rounded-lg sm:size-9 sm:rounded-xl'
+
+function HeroOverlays() {
   return (
-    <div
-      className="relative"
-      style={{
-        width: size,
-        height: size,
-        transform: `perspective(900px) rotateY(${rotate}deg)`,
-        transformStyle: 'preserve-3d',
-      }}
-    >
-      {Array.from({ length: 7 }, (_, layer) => (
-        <span
-          key={layer}
-          className="absolute inset-0 rounded-full"
-          style={{ background: colors.edge, transform: `translateZ(${-(layer + 1) * 2.5}px)` }}
-        />
-      ))}
-      <span
-        className="absolute inset-0 grid place-items-center overflow-hidden rounded-full"
-        style={{
-          background: colors.face,
-          boxShadow: 'inset 0 0 0 7px rgb(255 255 255 / 0.22), inset 0 -10px 22px rgb(0 0 0 / 0.12)',
-        }}
+    <div aria-hidden className="pointer-events-none absolute inset-0 z-40 select-none">
+      <div
+        className="animate-rise absolute -top-3 right-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/90 bg-white/95 py-1 pr-2.5 pl-1.5 text-[10px] font-medium text-ink-2 shadow-[0_6px_20px_-9px_rgb(31_55_98/0.35)] sm:-top-4 sm:right-[4%] sm:gap-2 sm:pr-3.5 sm:text-xs"
+        style={delay(360)}
       >
-        <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_22%,rgb(255_255_255/0.6),transparent_48%)]" />
-        <Icon className="relative size-[40%]" style={{ color: colors.icon }} strokeWidth={1.6} />
-      </span>
-    </div>
-  )
-}
+        <span className="grid size-5 place-items-center rounded-full bg-lime/65 text-ink sm:size-6">
+          <Files className="size-3 sm:size-3.5" />
+        </span>
+        <span>
+          <strong className="font-semibold text-ink">{SURAT_KELURAHAN.length}</strong> surat kelurahan
+        </span>
+        <span className="size-1 rounded-full bg-brand-200" />
+        <span>
+          <strong className="font-semibold text-ink">{SURAT_KECAMATAN.length}</strong> surat kecamatan
+        </span>
+      </div>
 
-function CoinArc() {
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute left-1/2 top-0 h-[560px] origin-top -translate-x-1/2 scale-[0.56] sm:scale-[0.625] md:scale-[0.8] lg:scale-100"
-      style={{ width: ARC_WIDTH }}
-    >
-      {coins.map((coin, index) => (
-        <div
-          key={index}
-          className="animate-coin absolute drop-shadow-[0_22px_26px_rgb(23_25_29/0.22)]"
-          style={{
-            left: coin.x - coin.size / 2,
-            top: coin.y - coin.size / 2,
-            zIndex: coin.z,
-            ...delay(coin.delay),
-          }}
-        >
-          <Coin icon={coin.icon} tone={coin.tone} size={coin.size} rotate={coin.rotate} />
+      <div
+        className={cx(
+          overlayCard,
+          '-left-[5%] top-[17%] flex items-center gap-1.5 sm:-left-[8%] sm:top-[23%] sm:gap-2.5 lg:-left-[10%]',
+        )}
+        style={delay(460)}
+      >
+        <span className={cx(overlayIcon, 'bg-success-50 text-success')}>
+          <CircleCheck className="size-4 sm:size-[18px]" />
+        </span>
+        <span>
+          <span className="block text-[11px] leading-tight font-semibold text-ink sm:text-[13px]">
+            Berkas selesai
+          </span>
+          <span className="mt-0.5 block text-[10px] leading-tight text-muted sm:text-xs">
+            Surat <span className="hidden sm:inline">Keterangan </span>Domisili
+          </span>
+        </span>
+      </div>
+
+      <div
+        className={cx(
+          overlayCard,
+          '-right-[5%] top-[24%] w-[138px] sm:-right-[8%] sm:top-[31%] sm:w-[232px] md:top-[35%] lg:-right-[11%] lg:top-[36%]',
+        )}
+        style={delay(560)}
+      >
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <span className={cx(overlayIcon, 'bg-brand-50 text-brand')}>
+            <Send className="size-3.5 sm:size-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] leading-tight font-semibold text-ink sm:text-[13px]">Verifikasi berkas</p>
+            <p className="mt-0.5 hidden text-[11px] leading-tight text-muted sm:block">Diproses operator kelurahan</p>
+          </div>
         </div>
-      ))}
+        <div className="mt-1 flex items-center gap-2 sm:mt-2.5">
+          <span className="h-1 flex-1 overflow-hidden rounded-full bg-brand-100 sm:h-1.5">
+            <span className="block h-full w-4/5 rounded-full bg-linear-to-r from-brand to-violet" />
+          </span>
+          <span className="text-[10px] leading-none font-semibold text-brand tabular-nums sm:text-xs">80%</span>
+        </div>
+      </div>
     </div>
   )
 }
@@ -171,10 +105,20 @@ export function Hero() {
             aria-hidden
             className="absolute inset-x-[-10%] top-[4%] h-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(37_107_242/0.2),transparent)] blur-2xl"
           />
-          <CoinArc />
 
           <img
-            src={mockupPc}
+            src={heroOrnament.src}
+            alt=""
+            width={1440}
+            height={346}
+            fetchPriority="low"
+            draggable={false}
+            className="animate-rise mask-fade-bottom pointer-events-none absolute -top-[12%] left-1/2 z-10 h-auto w-[min(152vw,1320px)] max-w-none -translate-x-1/2 select-none sm:-top-[7%] sm:w-[min(122vw,1320px)] lg:-top-[9%] lg:w-[min(112vw,1320px)] xl:-top-[6%]"
+            style={delay(220)}
+          />
+
+          <img
+            src={mockupPc.src}
             alt="Dasbor SIDEMANG Kelurahan & Kecamatan pada layar komputer"
             width={1013}
             height={784}
@@ -184,53 +128,11 @@ export function Hero() {
             style={delay(120)}
           />
 
-          <div
-            aria-hidden
-            className="animate-rise absolute -top-4 right-[6%] z-40 hidden rounded-full bg-lime px-4 py-2 text-[13px] font-medium text-ink shadow-[0_14px_30px_-14px_rgb(23_25_29/0.35)] md:block"
-            style={delay(760)}
-          >
-            {SURAT_KELURAHAN.length} surat kelurahan · {SURAT_KECAMATAN.length} surat kecamatan
-          </div>
-
-          <div
-            aria-hidden
-            className={cx('animate-rise absolute -left-[12%] top-[24%] z-40 hidden items-center gap-3 p-3 pr-5 md:flex', chip)}
-            style={delay(840)}
-          >
-            <span className="grid size-10 place-items-center rounded-xl bg-success-50 text-success">
-              <CircleCheck className="size-5" />
-            </span>
-            <span>
-              <span className="block text-[13px] font-medium text-ink">Surat Keterangan Domisili</span>
-              <span className="block text-xs text-muted">Berkas selesai · 100%</span>
-            </span>
-          </div>
-
-          <div
-            aria-hidden
-            className={cx('animate-rise absolute -right-[14%] top-[28%] z-40 hidden w-[288px] p-4 md:block', chip)}
-            style={delay(920)}
-          >
-            <span className="flex items-center gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand">
-                <Send className="size-[18px]" />
-              </span>
-              <span>
-                <span className="block text-[13px] font-medium text-ink">Surat berhasil terkirim</span>
-                <span className="block text-xs text-muted">Diteruskan ke operator kelurahan</span>
-              </span>
-            </span>
-            <span className="mt-3.5 flex items-center gap-3">
-              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-brand-100">
-                <span className="block h-full w-[80%] rounded-full bg-brand" />
-              </span>
-              <span className="text-xs font-medium tabular-nums text-ink-2">80%</span>
-            </span>
-          </div>
+          <HeroOverlays />
         </div>
 
         {/* Copy overlaps the faded lower part of the monitor, as in Pluang's product heroes. */}
-        <div className={cx(CONTAINER, 'relative z-40 -mt-[104px] text-center sm:-mt-[140px] md:-mt-[188px] lg:-mt-[244px]')}>
+        <div className={cx(CONTAINER, 'relative z-40 -mt-[88px] text-center sm:-mt-[140px] md:-mt-[188px] lg:-mt-[244px]')}>
           <p
             className="animate-rise inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-full bg-white/80 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted shadow-[inset_0_0_0_1px_var(--color-line)] backdrop-blur"
             style={delay(200)}
@@ -257,11 +159,10 @@ export function Hero() {
           </h1>
 
           <p
-            className="animate-rise mx-auto mt-6 max-w-[580px] text-[17px] leading-relaxed text-muted text-pretty sm:text-lg"
+            className="animate-rise mx-auto mt-6 max-w-[580px] text-[17px] leading-relaxed text-muted text-balance sm:text-lg"
             style={delay(320)}
           >
-            Layanan yang lengkap, mudah dan cepat. Buat surat keterangan untuk kebutuhan Anda melalui Kelurahan &amp;
-            Kecamatan secara online.
+            Buat surat keterangan online di Kelurahan dan Kecamatan.
           </p>
 
           <div

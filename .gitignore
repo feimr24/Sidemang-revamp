@@ -1,17 +1,13 @@
 node_modules/
-dist/
 build/
 .cache/
 .env*
-.vite/
-vite.config.*.timestamp-*
 *.tsbuildinfo
 *-debug.log*
 logs/
 *.log
 .claude-replay.*
 .tmp-*
-/.figma/design-context/
 
 # Platform-managed agentplat state, not project source. In the
 # client-initiated single-repo workspace layout (make's `Path: "."` spec) the
@@ -19,3 +15,8 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Next.js build output and generated types
+.next/
+out/
+next-env.d.ts

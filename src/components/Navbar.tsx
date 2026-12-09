@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import logo from '@/assets/logo-sidemang.png'
@@ -50,7 +52,7 @@ export function Navbar() {
       >
         <nav aria-label="Navigasi utama" className={cx(CONTAINER, 'flex h-16 items-center justify-between gap-6 lg:h-[72px]')}>
           <a href="#top" onClick={close} className="shrink-0 rounded-md" aria-label="SIDEMANG, kembali ke atas">
-            <img src={logo} alt="SIDEMANG" width={166} height={36} className="h-8 w-auto lg:h-9" />
+            <img src={logo.src} alt="SIDEMANG" width={166} height={36} className="h-8 w-auto lg:h-9" />
           </a>
 
           <ul className="hidden items-center gap-0.5 lg:flex">

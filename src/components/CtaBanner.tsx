@@ -1,6 +1,7 @@
 import ctaPhone from '@/assets/cta-phone.webp'
 import { LINKS } from '@/lib/content'
-import { ButtonLink, CONTAINER, Reveal } from './ui'
+import { ButtonLink, CONTAINER } from './ui'
+import { Reveal } from './Reveal'
 
 export function CtaBanner() {
   return (
@@ -37,7 +38,7 @@ export function CtaBanner() {
             </div>
 
             <img
-              src={ctaPhone}
+              src={ctaPhone.src}
               alt=""
               width={1100}
               height={828}

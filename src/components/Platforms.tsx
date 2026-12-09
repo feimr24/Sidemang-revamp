@@ -4,7 +4,8 @@ import kelkecPhones from '@/assets/kelkec-phones.webp'
 import produkKecKel from '@/assets/produk-kec-kel.webp'
 import { LINKS } from '@/lib/content'
 import { StoreBadges } from './StoreBadges'
-import { CONTAINER, Eyebrow, Reveal, SectionHeading, cx } from './ui'
+import { CONTAINER, Eyebrow, SectionHeading, cx } from './ui'
+import { Reveal } from './Reveal'
 
 const card = 'relative flex h-full flex-col overflow-hidden rounded-[28px] ring-1 ring-line'
 
@@ -29,7 +30,7 @@ export function Platforms() {
                 <StoreBadges size="sm" className="mt-6" />
               </div>
               <img
-                src={kelkecPhones}
+                src={kelkecPhones.src}
                 alt="Aplikasi SIDEMANG: detail berkas selesai, formulir berkas kelurahan, dan konfirmasi surat terkirim"
                 width={1600}
                 height={1287}
@@ -58,7 +59,7 @@ export function Platforms() {
               </CardHeader>
               <div className="relative mt-auto h-[340px] overflow-hidden lg:h-[330px]">
                 <img
-                  src={produkKecKel}
+                  src={produkKecKel.src}
                   alt="Menu Berkas Revisi, Berkas Selesai, Berkas Ditolak, dan Berkas Pribadi di aplikasi SIDEMANG"
                   width={800}
                   height={1059}

@@ -1,6 +1,5 @@
-import type { AnchorHTMLAttributes, CSSProperties, ReactNode } from 'react'
+import type { AnchorHTMLAttributes, ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { useInView } from '@/lib/useInView'
 
 export const CONTAINER = 'mx-auto w-full max-w-[1264px] px-5 sm:px-8'
 
@@ -90,28 +89,6 @@ export function SectionHeading({ title, subtitle, description, align = 'center',
           {description}
         </p>
       )}
-    </div>
-  )
-}
-
-type RevealProps = {
-  children: ReactNode
-  className?: string
-  /** Stagger offset in ms. */
-  delay?: number
-}
-
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const [ref, shown] = useInView<HTMLDivElement>({ once: true, rootMargin: '0px 0px -8% 0px' })
-
-  return (
-    <div
-      ref={ref}
-      data-shown={shown}
-      className={cx('reveal', className)}
-      style={{ '--reveal-delay': `${delay}ms` } as CSSProperties}
-    >
-      {children}
     </div>
   )
 }
