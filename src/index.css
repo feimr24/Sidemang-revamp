@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:opsz,wght@18..144,300..700&display=swap');
+@import 'tailwindcss';
+
+/*
+ * Sidemang palette (taken from the live site + its product imagery):
+ * brand #256bf2, deep #016abf, violet #6c63ff, teal #1f87ac,
+ * lime #e9ff3f, mint #cbefd3 / #e4fdea, sky tint #e4ecfd, surface #f9f9f9.
+ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Merriweather', ui-serif, Georgia, 'Times New Roman', serif;
+
+  --color-brand: #256bf2;
+  --color-brand-hover: #1c5fe0;
+  --color-brand-deep: #016abf;
+  --color-brand-50: #f1f5fe;
+  --color-brand-100: #e4ecfd;
+  --color-brand-200: #c9d9fb;
+  --color-violet: #6c63ff;
+  --color-violet-50: #f0effe;
+  --color-teal: #1f87ac;
+  --color-lime: #e9ff3f;
+  --color-mint: #cbefd3;
+  --color-mint-50: #e4fdea;
+  --color-success: #0f8500;
+  --color-success-50: #eff7ee;
+  --color-warning: #b45309;
+  --color-warning-50: #fff4e5;
+
+  --color-ink: #17191d;
+  --color-ink-2: #3b3f46;
+  --color-muted: #5f6b7a;
+  --color-faint: #848b95;
+  --color-line: #e7e9ef;
+  --color-surface: #f9f9f9;
+  --color-graphite: #26282b;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11';
+  }
+
+  ::selection {
+    background-color: var(--color-brand-100);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='search']::-webkit-search-decoration {
+    appearance: none;
+  }
+}
+
+@layer components {
+  /* Dotted grid used behind the hero and the CTA banner. */
+  .bg-dots {
+    background-image: radial-gradient(circle at 1px 1px, rgb(37 107 242 / 0.18) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  .bg-dots-light {
+    background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.16) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  /* Soft fades for product renders whose edges are cropped inside a card. */
+  .mask-fade-top {
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+  }
+
+  .mask-fade-top-left {
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 20%),
+      linear-gradient(to right, transparent 0%, #000 22%);
+    mask-composite: intersect;
+  }
+
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  }
+}
+
+@layer utilities {
+  /* One-off entrance for above-the-fold content, staggered with --delay. */
+  .animate-rise {
+    animation: rise 800ms var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  /* Hero coin arc entrance; transform lives on the wrapper so the coin can keep its own 3D tilt. */
+  .animate-coin {
+    animation: coin-in 900ms var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  /* Scroll reveal: toggled once by the <Reveal> component. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 700ms var(--ease-out),
+      transform 900ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal[data-shown='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Step auto-advance timer. Linear because it represents elapsed time. */
+  .step-progress {
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: step-progress var(--step-duration, 6500ms) linear forwards;
+  }
+
+  [data-paused='true'] .step-progress {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .steps-stage:hover .step-progress {
+      animation-play-state: paused;
+    }
+  }
+
+  .steps-stage:has(:focus-visible) .step-progress {
+    animation-play-state: paused;
+  }
+
+  /* Crossfade between step renders; blur bridges the two states. */
+  .step-image {
+    opacity: 0;
+    filter: blur(6px);
+    scale: 0.985;
+    transition:
+      opacity 450ms ease,
+      filter 450ms ease,
+      scale 600ms var(--ease-out);
+  }
+
+  .step-image[data-active='true'] {
+    opacity: 1;
+    filter: none;
+    scale: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes coin-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes step-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-coin {
+    animation: fade-in 400ms ease both;
+  }
+
+  .reveal {
+    transform: none;
+    transition: opacity 400ms ease;
+  }
+
+  /* No timer means no auto-advance; users switch steps themselves. */
+  .step-progress {
+    display: none;
+  }
+
+  .step-image {
+    filter: none;
+    scale: 1;
+    transition: opacity 300ms ease;
+  }
+}
