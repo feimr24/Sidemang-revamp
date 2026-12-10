@@ -87,16 +87,22 @@
     background-size: 22px 22px;
   }
 
-  /* Soft fades for product renders whose edges are cropped inside a card. */
-  .mask-fade-top {
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+  .footer-wordmark {
+    overflow: hidden;
+    container-type: inline-size;
+    text-align: center;
+    user-select: none;
   }
 
-  .mask-fade-top-left {
-    mask-image:
-      linear-gradient(to bottom, transparent 0%, #000 20%),
-      linear-gradient(to right, transparent 0%, #000 22%);
-    mask-composite: intersect;
+  .footer-wordmark span {
+    display: block;
+    height: 0.64em;
+    color: #e0e0e0;
+    font-size: 17cqw;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    line-height: 0.86;
+    white-space: nowrap;
   }
 
   .mask-fade-bottom {
@@ -183,6 +189,66 @@
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+@keyframes submission-finish {
+  from {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes submission-document {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(-9deg) scale(0.88);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(-4px) rotate(3deg) scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes submission-ready-check {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .submission-progress {
+    transform-origin: left center;
+    animation: step-progress linear both;
+  }
+
+  .submission-finish {
+    animation: submission-finish 700ms var(--ease-out) both;
+  }
+
+  .submission-document {
+    animation: submission-document 580ms var(--ease-out) 320ms both;
+  }
+
+  .submission-ready-check {
+    animation: submission-ready-check 380ms var(--ease-out) 740ms both;
   }
 }
 

@@ -76,6 +76,10 @@ export function Footer() {
           </p>
         </div>
       </div>
+
+      <div aria-hidden className="footer-wordmark">
+        <span>SIDEMANG</span>
+      </div>
     </footer>
   )
 }

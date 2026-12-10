@@ -36,15 +36,10 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory out
 
 ## Deployment and limitations
 
-Run `pnpm install --frozen-lockfile` and `pnpm build` in CI, then publish the contents of `out/` at the root of a static host. Serve `index.html` for `/` and use the generated `404.html` as the host's custom 404 page. A Node.js runtime and deployment secrets are unnecessary for this static export.
+Run `pnpm install --frozen-lockfile` and `pnpm build` in CI, then publish the contents of `out/` at the root of a static host. Serve `index.html` for `/`, map extensionless paths to their generated HTML files, and use `404.html` as the custom 404 page.
 
-The original crawler settings block indexing. Google Fonts and the linked municipal services, app stores, and WhatsApp require access to their respective external hosts. Service lists are bundled data, so updates require editing the source and rebuilding. The Figma Make preview and publishing scripts are available in the original checkpoint.
+## Account form designs
 
-## Verification
+The account pages render static form markup using the scoped styles in `src/components/account.css`. Registration previews link from `/daftar` through `/daftar/verifikasi-otp` and `/daftar/lengkapi-data` to `/daftar/berhasil`. Preview links carry no form data. When integrating into the existing SIDEMANG application, replace the registration preview links with its current submit handlers, bind verified contact details and OTP timing to application state, and show the success page after the backend confirms account creation.
 
-- The original Vite production build and TypeScript check passed. The migrated project passed the frozen-lockfile install, `pnpm typecheck`, and the Next.js production build, including generation of `out/index.html` and `out/404.html`.
-- Ran both production builds in Chrome at 1440 × 1000, 768 × 1024, and 390 × 844. All seven landing-page sections matched in measured height at each viewport. Both Google Fonts loaded, all displayed images decoded, and the page fit each viewport without horizontal overflow.
-- Compared hero, full-page, and open-menu screenshots against the Vite build. In the settled full-page captures, 0.32% of desktop pixels, three tablet pixels, and zero mobile pixels differed by more than 10 points on a 255-point color channel. The desktop difference map was concentrated around text edges, while separate viewport captures of the hero matched pixel for pixel at all three sizes. Both open-menu captures matched pixel for pixel.
-- Verified the keyboard skip link, section anchors, and return-to-top link. Checked the responsive menu, Escape dismissal, and closing on the desktop breakpoint. Exercised both service offices, expanding and collapsing the list, normalized search, cross-office results, clearing, and empty results. Opened and closed all FAQ items.
-- Verified all five step selections, timed advancement, pause while keyboard-focused or off-screen, and reduced-motion behavior. No page, console, hydration, or asset-load errors surfaced in the browser runs.
-- Compared external destination URLs with the original. Transactions and account workflows are handled by the linked services and were outside the browser checks.
+The Next.js preview uses `AccountPassword` to toggle password visibility. The standalone HTML package keeps native password fields and includes the eye buttons as disabled markup for integration with the existing application's visibility handler. Showing or hiding input text does not change how the backend stores the password.

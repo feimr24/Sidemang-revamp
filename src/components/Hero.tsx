@@ -2,19 +2,9 @@ import type { CSSProperties } from 'react'
 import { BadgeCheck, Check, Files, Landmark, ScanSearch } from 'lucide-react'
 import heroOrnament from '@/assets/hero-sidemang-ornament.svg'
 import mockupPc from '@/assets/mockup-sidemang-pc.webp'
-import logoPemkot from '@/assets/logo-pemkot-palembang.png'
-import logoDiskominfo from '@/assets/logo-diskominfo.png'
-import logoBsre from '@/assets/logo-bsre.png'
-import logoDisdukcapil from '@/assets/logo-disdukcapil.png'
 import { LINKS, SURAT_KECAMATAN, SURAT_KELURAHAN } from '@/lib/content'
+import { SUPPORTERS } from '@/lib/supporters'
 import { ButtonLink, CONTAINER, cx } from './ui'
-
-const SUPPORTERS = [
-  { src: logoPemkot.src, alt: 'Pemerintah Kota Palembang', width: 134 },
-  { src: logoDiskominfo.src, alt: 'Dinas Komunikasi dan Informatika Kota Palembang', width: 222 },
-  { src: logoBsre.src, alt: 'Balai Sertifikasi Elektronik', width: 101 },
-  { src: logoDisdukcapil.src, alt: 'Dinas Kependudukan dan Pencatatan Sipil Kota Palembang', width: 249 },
-]
 
 const delay = (ms: number) => ({ '--delay': `${ms}ms` }) as CSSProperties
 
@@ -161,7 +151,7 @@ export function Hero() {
             style={delay(260)}
           >
             Urusan Administrasi Pemerintahan{' '}
-            <span className="text-faint sm:block">Kota Palembang di Satu Aplikasi</span>
+            <span className="text-brand sm:block">Kota Palembang di Satu Aplikasi</span>
           </h1>
 
           <p

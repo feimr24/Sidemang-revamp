@@ -63,7 +63,7 @@ type SectionHeadingProps = {
   className?: string
 }
 
-/** Pluang-style two-line serif heading: strong first line, muted second line. */
+/** Two-line serif heading with a brand accent on the second line. */
 export function SectionHeading({ title, subtitle, description, align = 'center', id, className }: SectionHeadingProps) {
   return (
     <div className={cx(align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-xl', className)}>
@@ -75,7 +75,7 @@ export function SectionHeading({ title, subtitle, description, align = 'center',
         {subtitle && (
           <>
             <br />
-            <span className="text-faint">{subtitle}</span>
+            <span className="text-brand">{subtitle}</span>
           </>
         )}
       </h2>

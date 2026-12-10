@@ -3,7 +3,7 @@
 import { useId, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, FileSearch, Search, X } from 'lucide-react'
 import iconDocument from '@/assets/icon-document.png'
-import { LINKS, SITE_URL, SURAT_KECAMATAN, SURAT_KELURAHAN, type Surat } from '@/lib/content'
+import { LINKS, SURAT_KECAMATAN, SURAT_KELURAHAN, type Surat } from '@/lib/content'
 import { CONTAINER, SectionHeading, cx } from './ui'
 import { Reveal } from './Reveal'
 
@@ -262,7 +262,7 @@ export function Catalogue() {
 function SuratCard({ surat }: { surat: Surat }) {
   return (
     <a
-      href={`${SITE_URL}${surat.path}`}
+      href={surat.path}
       className="group flex h-full items-center gap-4 px-5 py-5 transition-colors duration-200 hover:bg-brand-50/70 focus-visible:-outline-offset-2 sm:min-h-[188px] sm:flex-col sm:items-stretch sm:justify-between sm:gap-8 sm:p-7"
     >
       <span className="flex min-w-0 flex-1 items-center gap-4 sm:flex-none sm:flex-col sm:items-start">

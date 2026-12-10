@@ -7,8 +7,13 @@ import stepSelesai from '@/assets/step-berkas-selesai.webp'
 export const SITE_URL = 'https://sidemang.palembang.go.id'
 
 export const LINKS = {
-  login: `${SITE_URL}/login`,
-  register: `${SITE_URL}/register`,
+  login: '/masuk',
+  register: '/daftar',
+  registerOtp: '/daftar/verifikasi-otp',
+  registerProfile: '/daftar/lengkapi-data',
+  registerSuccess: '/daftar/berhasil',
+  recover: '/lupa-akun',
+  privacy: `${SITE_URL}/kebijakan-privasi`,
   whatsapp:
     'https://api.whatsapp.com/send/?phone=6285173052271&text=Halo+admin+Sidemang%2C+saya+mau+bertanya&type=phone_number&app_absent=0',
   playStore: 'https://play.google.com/store/apps/details?id=com.sidemangmobile&hl=id',
@@ -58,7 +63,8 @@ export const SURAT_KELURAHAN: Surat[] = [
 ]
 
 export const SURAT_KECAMATAN: Surat[] = [
-  { name: 'Surat Keterangan Umum', path: '/kecamatan/surat/umum' },
+  { name: 'Surat Izin Pemakaman dan Pengabuan', path: '/kecamatan/surat/izin-pemakaman' },
+  { name: 'Surat Keterangan Umum', path: '/kecamatan/surat/izin-umum' },
   { name: 'Surat Dispensasi Nikah Kurang 10 Hari', path: '/kecamatan/surat/dispensasi-nikah' },
 ]
 
