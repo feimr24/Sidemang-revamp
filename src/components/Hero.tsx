@@ -2,7 +2,8 @@ import type { CSSProperties } from 'react'
 import { BadgeCheck, Check, Files, Landmark, ScanSearch } from 'lucide-react'
 import heroOrnament from '@/assets/hero-sidemang-ornament.svg'
 import mockupPc from '@/assets/mockup-sidemang-pc.webp'
-import { LINKS, SURAT_KECAMATAN, SURAT_KELURAHAN } from '@/lib/content'
+import { LINKS } from '@/lib/content'
+import type { Office } from '@/lib/sidemang-api'
 import { SUPPORTERS } from '@/lib/supporters'
 import { ButtonLink, CONTAINER, cx } from './ui'
 
@@ -13,13 +14,13 @@ const overlayCard =
 
 const overlayIcon = 'grid size-7 shrink-0 place-items-center rounded-lg sm:size-9 sm:rounded-xl'
 
-function HeroOverlays() {
+function HeroOverlays({ counts }: { counts: Record<Office, number> }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 z-40 select-none">
       <div
         className={cx(
           overlayCard,
-          '-right-[8%] top-[29%] w-[128px] sm:-right-[10%] sm:top-[22%] sm:w-[152px] md:-right-[12%] md:top-[27%] lg:-right-[16%] lg:top-[31%]',
+          '-right-2 top-[calc(41%+8px)] w-[128px] max-[359px]:-right-1 max-[359px]:w-[122px] sm:-right-[10%] sm:top-[22%] sm:w-[152px] md:-right-[12%] md:top-[27%] lg:-right-[16%] lg:top-[31%]',
         )}
         style={delay(360)}
       >
@@ -31,13 +32,13 @@ function HeroOverlays() {
           <div className="flex flex-col items-center gap-0.5">
             <dt className="text-[9px] leading-tight font-medium text-muted sm:text-[10px]">Kelurahan</dt>
             <dd className="order-first text-lg leading-none font-semibold text-brand-deep tabular-nums sm:text-2xl">
-              {SURAT_KELURAHAN.length}
+              {counts.kelurahan}
             </dd>
           </div>
           <div className="flex flex-col items-center gap-0.5">
             <dt className="text-[9px] leading-tight font-medium text-muted sm:text-[10px]">Kecamatan</dt>
             <dd className="order-first text-lg leading-none font-semibold text-success tabular-nums sm:text-2xl">
-              {SURAT_KECAMATAN.length}
+              {counts.kecamatan}
             </dd>
           </div>
         </dl>
@@ -46,7 +47,7 @@ function HeroOverlays() {
       <div
         className={cx(
           overlayCard,
-          '-left-[8%] top-[22%] w-[167px] sm:-left-[11%] sm:top-[26%] sm:w-[232px] md:-left-[13%] lg:-left-[14%] lg:top-[27%]',
+          '-left-2 top-[calc(34%+8px)] w-[167px] max-[359px]:-left-1 max-[359px]:w-[154px] sm:-left-[11%] sm:top-[26%] sm:w-[232px] md:-left-[13%] lg:-left-[14%] lg:top-[27%]',
         )}
         style={delay(460)}
       >
@@ -56,7 +57,7 @@ function HeroOverlays() {
           </span>
           <div>
             <p className="text-[11px] leading-tight font-semibold text-ink sm:text-[13px]">Pantau berkas</p>
-            <p className="mt-0.5 text-[10px] leading-tight text-muted sm:text-xs">Cek status kapan saja</p>
+            <p className="mt-0.5 text-[10px] leading-tight text-muted max-[359px]:text-[9px] sm:text-xs">Cek status kapan saja</p>
           </div>
         </div>
 
@@ -85,7 +86,7 @@ function HeroOverlays() {
   )
 }
 
-export function Hero() {
+export function Hero({ counts }: { counts: Record<Office, number> }) {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -96,7 +97,7 @@ export function Hero() {
       </div>
 
       <div className="pt-20 sm:pt-24 lg:pt-28">
-        <div className="relative mx-auto w-[300px] max-w-[80vw] sm:w-[450px] md:w-[576px] lg:w-[720px]">
+        <div className="relative mx-auto w-[min(92vw,25rem)] sm:w-[450px] sm:max-w-[80vw] md:w-[576px] lg:w-[720px]">
           <div
             aria-hidden
             className="absolute inset-x-[-10%] top-[4%] h-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(37_107_242/0.2),transparent)] blur-2xl"
@@ -120,15 +121,15 @@ export function Hero() {
             height={784}
             fetchPriority="high"
             draggable={false}
-            className="animate-rise relative z-30 h-auto w-full select-none [mask-image:linear-gradient(to_bottom,#000_34%,transparent_63%)]"
+            className="animate-rise relative z-30 h-auto w-full select-none [mask-image:linear-gradient(to_bottom,#000_40%,transparent_68%)] sm:[mask-image:linear-gradient(to_bottom,#000_34%,transparent_63%)]"
             style={delay(120)}
           />
 
-          <HeroOverlays />
+          <HeroOverlays counts={counts} />
         </div>
 
         {/* Copy overlaps the faded lower part of the monitor, as in Pluang's product heroes. */}
-        <div className={cx(CONTAINER, 'relative z-40 -mt-[clamp(48px,calc(30vw-48px),64px)] text-center sm:-mt-[130px] md:-mt-[190px] lg:-mt-[264px]')}>
+        <div className={cx(CONTAINER, 'relative z-40 -mt-[calc(clamp(48px,17vw,76px)-8px)] text-center sm:-mt-[130px] md:-mt-[190px] lg:-mt-[264px]')}>
           <p
             className="animate-rise mx-auto flex w-fit flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-full bg-white/80 px-4 py-1 text-[10px] font-medium uppercase tracking-[0.1em] sm:text-[11px] sm:tracking-[0.14em] text-muted shadow-[inset_0_0_0_1px_var(--color-line)] backdrop-blur"
             style={delay(200)}

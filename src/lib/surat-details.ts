@@ -1,4 +1,6 @@
+import { cache } from 'react'
 import { SURAT_KECAMATAN, SURAT_KELURAHAN, type Surat } from './content'
+import { getPermitCatalogue } from './sidemang-api'
 
 export type Requirement = {
   label: string
@@ -48,7 +50,10 @@ const additionalDetailPages: Surat[] = [
   { name: 'Surat Keterangan Penguburan dan Pengabuan', path: '/kelurahan/surat/penguburan-pengabuan' },
 ]
 
-export const suratDetails = [...SURAT_KELURAHAN, ...SURAT_KECAMATAN, ...additionalDetailPages].map((surat) => {
+const knownDetails = [...SURAT_KELURAHAN, ...SURAT_KECAMATAN, ...additionalDetailPages]
+const knownPaths = new Set(knownDetails.map(({ path }) => path))
+
+function toSuratDetail(surat: Surat) {
   const [, office, , slug] = surat.path.split('/')
   const title = surat.note ? `${surat.name} ${surat.note}` : surat.name
   const officeLabel = office === 'kecamatan' ? 'Kecamatan' : 'Kelurahan'
@@ -66,8 +71,15 @@ export const suratDetails = [...SURAT_KELURAHAN, ...SURAT_KECAMATAN, ...addition
     description: slug === 'domisili'
       ? 'Urus surat keterangan tempat tinggal melalui layanan kelurahan Kota Palembang.'
       : `Cek dokumen yang perlu disiapkan dan cara mengajukan surat melalui layanan ${office} Kota Palembang.`,
-    requirements: requirementsBySlug[slug] ?? [pengantarRt],
+    requirements: requirementsBySlug[slug] ?? (knownPaths.has(surat.path) ? [pengantarRt] : []),
   }
+}
+
+export const getSuratDetails = cache(async () => {
+  const { kelurahan, kecamatan } = await getPermitCatalogue()
+  const routes = new Map(knownDetails.map((surat) => [surat.path, surat]))
+  for (const surat of [...kelurahan, ...kecamatan]) routes.set(surat.path, surat)
+  return [...routes.values()].map(toSuratDetail)
 })
 
-export type SuratDetail = (typeof suratDetails)[number]
+export type SuratDetail = ReturnType<typeof toSuratDetail>

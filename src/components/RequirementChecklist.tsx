@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Check, FileText } from 'lucide-react'
+import { LINKS } from '@/lib/content'
 import type { Requirement } from '@/lib/surat-details'
 
 export function RequirementChecklist({ requirements }: { requirements: Requirement[] }) {
@@ -13,7 +14,14 @@ export function RequirementChecklist({ requirements }: { requirements: Requireme
   return (
     <section id="persyaratan" aria-labelledby="requirements-title" className="rounded-[26px] border border-line bg-white p-6 sm:p-8">
       <h2 id="requirements-title" className="font-display text-[26px] tracking-[-.025em] text-ink sm:text-[30px]">Persyaratan</h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted">Tandai dokumen yang sudah Anda siapkan.</p>
+      <p className="mt-2 text-sm leading-relaxed text-muted">
+        {requirements.length ? 'Tandai dokumen yang sudah Anda siapkan.' : (
+          <>
+            Daftar persyaratan belum tersedia. {' '}
+            <a href={LINKS.whatsapp} className="font-medium text-brand-deep hover:underline">Hubungi Admin SIDEMANG</a> untuk memeriksa dokumen yang diperlukan.
+          </>
+        )}
+      </p>
 
       {required.length > 0 && (
         <div className="mt-6">
@@ -25,7 +33,7 @@ export function RequirementChecklist({ requirements }: { requirements: Requireme
         </div>
       )}
 
-      <ul className="mt-4 grid gap-2.5">
+      {requirements.length > 0 && <ul className="mt-4 grid gap-2.5">
         {requirements.map(({ label, note }, index) => (
           <li key={label}>
             <label className="surat-requirement flex cursor-pointer items-center gap-3 rounded-2xl border border-line bg-brand-50/50 p-3.5 sm:gap-4 sm:p-4">
@@ -55,7 +63,7 @@ export function RequirementChecklist({ requirements }: { requirements: Requireme
             </label>
           </li>
         ))}
-      </ul>
+      </ul>}
     </section>
   )
 }

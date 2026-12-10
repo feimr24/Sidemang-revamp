@@ -4,23 +4,22 @@ import { ArrowDown, ArrowUpRight, ChevronRight, FileText, Landmark, MapPin, Mess
 import logo from '@/assets/logo-sidemang.png'
 import { RequirementChecklist } from '@/components/RequirementChecklist'
 import { ButtonLink, CONTAINER, cx } from '@/components/ui'
-import { LINKS, SITE_URL } from '@/lib/content'
-import { suratDetails, type SuratDetail } from '@/lib/surat-details'
+import { LINKS } from '@/lib/content'
+import { getSuratDetails, type SuratDetail } from '@/lib/surat-details'
 import './surat.css'
 
 type PageProps = { params: Promise<{ office: string; slug: string }> }
 
-const applicationUrl = `${SITE_URL}/login`
-
 export const dynamicParams = false
 
-export function generateStaticParams() {
-  return suratDetails.map(({ office, slug }) => ({ office, slug }))
+export async function generateStaticParams() {
+  const details = await getSuratDetails()
+  return details.map(({ office, slug }) => ({ office, slug }))
 }
 
 async function getDetail(params: PageProps['params']) {
-  const { office, slug } = await params
-  const detail = suratDetails.find((surat) => surat.office === office && surat.slug === slug)
+  const [{ office, slug }, details] = await Promise.all([params, getSuratDetails()])
+  const detail = details.find((surat) => surat.office === office && surat.slug === slug)
   if (!detail) notFound()
   return detail
 }
@@ -97,8 +96,8 @@ export default async function SuratDetailPage({ params }: PageProps) {
               {detail.description}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
-              <ButtonLink href={applicationUrl} className="max-sm:px-3 max-sm:text-sm">
-                Ajukan surat <ArrowUpRight aria-hidden className="size-4" />
+              <ButtonLink href={LINKS.login} withArrow className="max-sm:px-3 max-sm:text-sm">
+                Ajukan surat
               </ButtonLink>
               <ButtonLink href="#persyaratan" variant="secondary" className="max-sm:px-3 max-sm:text-sm">
                 Cek persyaratan <ArrowDown aria-hidden className="size-4" />
@@ -140,11 +139,11 @@ export default async function SuratDetailPage({ params }: PageProps) {
             </div>
             <h2 id="apply-title" className="mt-4 font-display text-[24px] leading-snug tracking-tight text-ink">Siap mengajukan surat?</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">Masuk ke SIDEMANG untuk mengisi formulir dan mengunggah dokumen persyaratan.</p>
-            <ButtonLink href={applicationUrl} size="md" className="mt-5 w-full max-sm:px-3 max-sm:text-sm">
-              Masuk untuk mengajukan <ArrowUpRight aria-hidden className="size-4" />
+            <ButtonLink href={LINKS.login} withArrow size="md" className="mt-5 w-full max-sm:px-3 max-sm:text-sm">
+              Masuk untuk mengajukan
             </ButtonLink>
             <p className="mt-3 text-center text-sm text-muted">
-              Belum punya akun? <a href={`${SITE_URL}/register`} className="font-semibold text-brand-deep hover:underline">Daftar di SIDEMANG</a>
+              Belum punya akun? <a href={LINKS.register} className="font-semibold text-brand-deep hover:underline">Daftar di SIDEMANG</a>
             </p>
           </aside>
         </div>

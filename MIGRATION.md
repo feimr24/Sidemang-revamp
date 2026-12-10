@@ -43,3 +43,11 @@ Run `pnpm install --frozen-lockfile` and `pnpm build` in CI, then publish the co
 The account pages render static form markup using the scoped styles in `src/components/account.css`. Registration previews link from `/daftar` through `/daftar/verifikasi-otp` and `/daftar/lengkapi-data` to `/daftar/berhasil`. Preview links carry no form data. When integrating into the existing SIDEMANG application, replace the registration preview links with its current submit handlers, bind verified contact details and OTP timing to application state, and show the success page after the backend confirms account creation.
 
 The Next.js preview uses `AccountPassword` to toggle password visibility. The standalone HTML package keeps native password fields and includes the eye buttons as disabled markup for integration with the existing application's visibility handler. Showing or hiding input text does not change how the backend stores the password.
+
+## SIDEMANG content APIs
+
+Set `SIDEMANG_FAQ_API_TOKEN` in the build environment. For local development, set it in `.env.local`. The FAQ request runs on the server and only sanitized, public FAQ content is included in the export.
+
+The Kelurahan and Kecamatan classification endpoints are public. Their records supply the catalogue, service counts, and detail routes. The classification responses do not include document requirements, so the detail pages use the existing per-service checklist. New services without a verified local checklist show the SIDEMANG support link.
+
+Production is a static export. Rebuild and republish to refresh API content. If an endpoint is unavailable, its local content serves as a fallback.

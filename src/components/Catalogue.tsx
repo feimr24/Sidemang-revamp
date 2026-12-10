@@ -3,15 +3,14 @@
 import { useId, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, FileSearch, Search, X } from 'lucide-react'
 import iconDocument from '@/assets/icon-document.png'
-import { LINKS, SURAT_KECAMATAN, SURAT_KELURAHAN, type Surat } from '@/lib/content'
+import { LINKS, type Surat } from '@/lib/content'
+import type { Office, PermitCatalogue } from '@/lib/sidemang-api'
 import { CONTAINER, SectionHeading, cx } from './ui'
 import { Reveal } from './Reveal'
 
-type Office = 'kelurahan' | 'kecamatan'
-
-const OFFICES: Array<{ id: Office; label: string; items: Surat[] }> = [
-  { id: 'kelurahan', label: 'Kelurahan', items: SURAT_KELURAHAN },
-  { id: 'kecamatan', label: 'Kecamatan', items: SURAT_KECAMATAN },
+const OFFICES: Array<{ id: Office; label: string }> = [
+  { id: 'kelurahan', label: 'Kelurahan' },
+  { id: 'kecamatan', label: 'Kecamatan' },
 ]
 
 /** Divisible by 1, 2 and 3 so every responsive column count ends on a full row. */
@@ -22,7 +21,7 @@ const OPTION_PITCH = 52
 
 const normalize = (value: string) => value.toLocaleLowerCase('id-ID').replace(/\s+/g, ' ').trim()
 
-export function Catalogue() {
+export function Catalogue({ catalogue }: { catalogue: PermitCatalogue }) {
   const [office, setOffice] = useState<Office>('kelurahan')
   const [query, setQuery] = useState('')
   const [expanded, setExpanded] = useState(false)
@@ -33,10 +32,10 @@ export function Catalogue() {
   const isSearching = term.length > 0
 
   const results = Object.fromEntries(
-    OFFICES.map(({ id, items }) => [
-      id,
-      isSearching ? items.filter((item) => normalize(`${item.name} ${item.note ?? ''}`).includes(term)) : items,
-    ]),
+    OFFICES.map(({ id }) => {
+      const items = catalogue[id]
+      return [id, isSearching ? items.filter((item) => normalize(`${item.name} ${item.note ?? ''}`).includes(term)) : items]
+    }),
   ) as Record<Office, Surat[]>
 
   const current = results[office]
