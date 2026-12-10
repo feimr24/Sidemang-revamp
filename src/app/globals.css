@@ -132,15 +132,37 @@
     transform: none;
   }
 
-  /* Step auto-advance timer. Linear because it represents elapsed time. */
-  .step-progress {
-    transform-origin: left center;
-    transform: scaleX(0);
-    animation: step-progress var(--step-duration, 6500ms) linear infinite;
+  .steps-scroll-track {
+    --steps-nav-offset: 64px;
+    --steps-distance: clamp(112px, 21svh, 176px);
   }
 
-  [data-paused='true'] .step-progress {
-    animation-play-state: paused;
+  .steps-scroll-track[data-scroll-linked]::after {
+    display: block;
+    height: calc(var(--steps-distance) * var(--steps-count));
+    content: '';
+  }
+
+  [data-scroll-linked] .steps-scroll-stage {
+    position: sticky;
+    top: var(--steps-nav-offset);
+    display: grid;
+    min-height: calc(100svh - var(--steps-nav-offset));
+    align-content: center;
+  }
+
+  .steps-art {
+    max-width: min(100%, 34svh, 18rem);
+  }
+
+  @media (min-width: 1024px) {
+    .steps-scroll-track {
+      --steps-nav-offset: 72px;
+    }
+
+    .steps-art {
+      max-width: min(100%, 65svh);
+    }
   }
 
   /* Crossfade between step renders; blur bridges the two states. */
@@ -260,11 +282,6 @@
   .reveal {
     transform: none;
     transition: opacity 400ms ease;
-  }
-
-  /* No timer means no auto-advance; users switch steps themselves. */
-  .step-progress {
-    display: none;
   }
 
   .step-image {
