@@ -2,14 +2,14 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import './globals.css'
 
-const title = 'Figma Make App'
+const title = 'Sidemang Revamp'
 const description =
   'A citizen-focused Sidemang landing page helps Palembang residents access municipal services and find information about their districts and neighborhoods.'
 
 export const metadata: Metadata = {
   title,
   description,
-  icons: { icon: '/favicon.png' },
+  icons: { icon: { url: '/favicon.png?v=sidemang-revamp', type: 'image/png' } },
   openGraph: { title, description },
   robots: { index: false, follow: false },
 }
