@@ -601,6 +601,10 @@
   margin: 24px 0;
 }
 
+.account-phones-stacked {
+  max-width: 310px;
+}
+
 .account-showcase-footer {
   display: grid;
   width: 100%;

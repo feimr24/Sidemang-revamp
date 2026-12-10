@@ -152,7 +152,7 @@
   }
 
   .steps-art {
-    max-width: min(100%, 34svh, 18rem);
+    height: clamp(clamp(9rem, 31svh, 14rem), calc(100svh - 27.375rem), 22rem);
   }
 
   @media (min-width: 1024px) {
@@ -161,7 +161,7 @@
     }
 
     .steps-art {
-      max-width: min(100%, 65svh);
+      height: clamp(15rem, 73svh, 42rem);
     }
   }
 

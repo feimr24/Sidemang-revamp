@@ -1,5 +1,6 @@
+import type { StaticImageData } from 'next/image'
 import stepBuatAkun from '@/assets/step-buat-akun.webp'
-import stepCariBerkas from '@/assets/step-cari-berkas.webp'
+import stepCariBerkas from '@/assets/step-pilih-berkas.webp'
 import stepBuatBerkas from '@/assets/step-buat-berkas.webp'
 import stepDiproses from '@/assets/step-berkas-diproses.webp'
 import stepSelesai from '@/assets/step-berkas-selesai.webp'
@@ -71,7 +72,7 @@ export const SURAT_KECAMATAN: Surat[] = [
 export type Step = {
   title: string
   description: string
-  image: string
+  image: StaticImageData
   alt: string
 }
 
@@ -80,31 +81,31 @@ export const STEPS: Step[] = [
   {
     title: 'Buat akun SIDEMANG',
     description: 'Daftar dengan nama lengkap sesuai KTP, lalu aktifkan akun melalui email aktivasi.',
-    image: stepBuatAkun.src,
-    alt: 'Formulir pendaftaran akun SIDEMANG di aplikasi mobile',
+    image: stepBuatAkun,
+    alt: 'Langkah Lengkapi Data Anda pada pendaftaran akun SIDEMANG',
   },
   {
     title: 'Cari berkas yang ingin dibuat',
     description: 'Pilih Berkas Kelurahan atau Berkas Kecamatan, lalu temukan surat yang Anda butuhkan.',
-    image: stepCariBerkas.src,
-    alt: 'Halaman Buat Berkas di Kecamatan atau Kelurahan',
+    image: stepCariBerkas,
+    alt: 'Halaman Berkas Kelurahan dengan pilihan kelurahan dan pencarian surat',
   },
   {
     title: 'Buat berkas gratis',
     description: 'Isi formulir dan unggah berkas persyaratan, seperti surat pengantar RT, dari aplikasi.',
-    image: stepBuatBerkas.src,
+    image: stepBuatBerkas,
     alt: 'Formulir Surat Keterangan Domisili dengan unggah berkas persyaratan',
   },
   {
     title: 'Berkas diproses',
     description: 'Pengajuan diteruskan ke operator kelurahan atau kecamatan. Pantau progresnya kapan saja.',
-    image: stepDiproses.src,
-    alt: 'Notifikasi surat berhasil terkirim dan progres berkas',
+    image: stepDiproses,
+    alt: 'Konfirmasi bahwa surat berhasil dikirim ke operator kelurahan atau kecamatan',
   },
   {
     title: 'Berkas selesai',
     description: 'Setelah surat disetujui, ambil surat Anda di kantor kelurahan atau kecamatan tujuan.',
-    image: stepSelesai.src,
+    image: stepSelesai,
     alt: 'Detail berkas Surat Keterangan Domisili dengan status selesai 100%',
   },
 ]

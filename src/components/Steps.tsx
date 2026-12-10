@@ -92,32 +92,30 @@ export function Steps() {
         >
           <div ref={stageRef} className="steps-scroll-stage">
             <div ref={contentRef} className="grid items-center gap-3 sm:gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16">
-              {/* No frame: the renders sit directly on the section. The lime half-disc baked into each
-                  render is completed upward by a fading orb, and the cropped bottom edge fades out. */}
-              <div className="steps-art relative mx-auto aspect-[1200/943] w-full [mask-image:linear-gradient(to_bottom,#000_84%,transparent_100%)]">
+              <div className="steps-art relative mx-auto w-full">
                 <div
-                  aria-hidden
-                  className="absolute left-[0.67%] top-[-16.07%] aspect-square w-[98.25%] rounded-full bg-[linear-gradient(to_top,transparent_0%,transparent_49.3%,var(--color-lime)_49.3%,rgb(233_255_63/0.45)_64%,rgb(233_255_63/0)_84%)]"
+                  aria-hidden="true"
+                  className="bg-dots pointer-events-none absolute inset-0 [background-position:center] [background-size:16px_16px] [mask-image:radial-gradient(ellipse,#000_38%,transparent_74%)]"
                 />
                 {STEPS.map((step, index) => (
                   <img
                     key={step.title}
-                    src={step.image}
+                    src={step.image.src}
                     alt={index === active ? step.alt : ''}
                     aria-hidden={index !== active}
                     data-active={index === active}
-                    width={1200}
-                    height={943}
+                    width={step.image.width}
+                    height={step.image.height}
                     loading="lazy"
                     decoding="async"
                     draggable={false}
-                    className="step-image absolute inset-0 size-full select-none object-contain object-bottom"
+                    className="step-image absolute inset-0 size-full select-none object-contain"
                   />
                 ))}
               </div>
 
               <div>
-                <ol className="flex flex-col gap-1.5">
+                <ol className="flex flex-col gap-0.5 sm:gap-1.5">
                   {STEPS.map((step, index) => {
                     const isActive = index === active
                     return (
@@ -158,7 +156,7 @@ export function Steps() {
                   })}
                 </ol>
 
-                <div className="mt-3 grid px-3 text-sm leading-relaxed text-muted lg:hidden">
+                <div className="mt-2 grid px-3 text-sm leading-relaxed text-muted sm:mt-3 lg:hidden">
                   {STEPS.map(({ title, description }, index) => (
                     <p key={title} className={cx('col-start-1 row-start-1', index !== active && 'invisible')}>
                       {description}
@@ -166,7 +164,7 @@ export function Steps() {
                   ))}
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 px-3 lg:mt-6 lg:px-2">
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 px-3 sm:mt-4 lg:mt-6 lg:px-2">
                   <ButtonLink href={LINKS.register} size="sm" withArrow>
                     Buat Akun Sekarang
                   </ButtonLink>

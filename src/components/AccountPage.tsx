@@ -1,7 +1,8 @@
 import { ArrowLeft, ArrowRight, Check, Files, ScanSearch, Send, Sparkle, UserRound } from 'lucide-react'
 import Link from 'next/link'
 import logo from '@/assets/logo-sidemang.png'
-import phonePreview from '@/assets/step-cari-berkas.webp'
+import accountMockup from '@/assets/account-mockup.webp'
+import recoveryMockup from '@/assets/step-cari-berkas.webp'
 import { LINKS } from '@/lib/content'
 import { SUPPORTERS } from '@/lib/supporters'
 import { AccountForm } from './AccountForm'
@@ -83,6 +84,7 @@ export function AccountPage({ mode }: { mode: keyof typeof accountCopy | keyof t
   const copy = mode === 'login' || mode === 'register' || mode === 'recover' ? accountCopy[mode] : registrationPages[mode]
   const currentStep = mode === 'register' ? 0 : mode === 'registerOtp' ? 1 : mode === 'registerProfile' ? 2 : undefined
   const success = mode === 'registerSuccess'
+  const phonePreview = mode === 'recover' ? recoveryMockup : accountMockup
 
   return (
     <main className="account-shell">
@@ -132,10 +134,12 @@ export function AccountPage({ mode }: { mode: keyof typeof accountCopy | keyof t
           <h2 id="account-services">Urus surat kelurahan dan kecamatan secara online.</h2>
           <img
             src={phonePreview.src}
-            alt="Tampilan pilihan layanan dan detail Surat Keterangan Domisili di aplikasi SIDEMANG"
+            alt={mode === 'recover'
+              ? 'Tampilan pilihan layanan dan detail Surat Keterangan Domisili di aplikasi SIDEMANG'
+              : 'Beranda aplikasi SIDEMANG dan daftar berkas yang sudah selesai'}
             width={phonePreview.width}
             height={phonePreview.height}
-            className="account-phones"
+            className={mode === 'recover' ? 'account-phones' : 'account-phones account-phones-stacked'}
             draggable={false}
           />
           <div className="account-showcase-footer">
